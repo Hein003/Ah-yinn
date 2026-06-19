@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>အရင်းဈေး မှတ်တမ်း</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">အရင်းဈေး မှတ်ရန်</p>
+          <h1 id="app-title">အရင်းဈေး</h1>
+        </div>
+        <div class="user-chip is-hidden" id="userChip">
+          <span class="title-greeting is-hidden" id="userGreeting"></span>
+          <button class="ghost-button" id="logoutButton" type="button">ထွက်ရန်</button>
+        </div>
+      </section>
+
+      <section class="auth-panel is-hidden" id="authPanel">
+        <form id="authForm" autocomplete="username">
+          <label>
+            အသုံးပြုသူအမည်
+            <input id="authEmail" type="text" placeholder="ဥပမာ - mum" autocomplete="username">
+          </label>
+          <label>
+            စကားဝှက်
+            <input id="authPassword" type="password" placeholder="••••••••" autocomplete="current-password">
+          </label>
+          <div class="auth-actions">
+            <button class="primary-button" id="loginButton" type="submit">ဝင်ရန်</button>
+          </div>
+          <p id="authStatus"></p>
+        </form>
+      </section>
+
+      <nav class="page-tabs" aria-label="App pages">
+        <button class="tab-button is-active" type="button" data-page="add">ပစ္စည်းထည့်ရန်</button>
+        <button class="tab-button" type="button" data-page="search">ပစ္စည်းရှာရန်</button>
+        <button class="tab-button" type="button" data-page="invoices">ဘောင်ချာများ</button>
+      </nav>
+
+      <section class="entry-panel page-section page-add" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <h2 id="form-title">ပစ္စည်းထည့်ရန်</h2>
+          <button class="ghost-button" id="resetButton" type="button">ရှင်းရန်</button>
+        </div>
+
+        <form id="itemForm" autocomplete="off">
+          <input type="hidden" id="itemId">
+          <div class="form-grid">
+            <label>
+              ပစ္စည်းအမည်
+              <input id="itemName" name="itemName" type="text" placeholder="ဥပမာ - ထမင်းပေါင်းအိုး" required>
+            </label>
+            <label>
+              အရင်းဈေး
+              <input id="buyPrice" name="buyPrice" type="number" min="0" step="0.01" placeholder="0.00" required>
+            </label>
+            <label>
+              အမြတ် %
+              <select id="markup" name="markup">
+                <option value="10">10%</option>
+                <option value="15" selected>15%</option>
+                <option value="20">20%</option>
+                <option value="25">25%</option>
+                <option value="30">30%</option>
+                <option value="40">40%</option>
+                <option value="50">50%</option>
+              </select>
+            </label>
+            <label>
+              အမျိုးအစား
+              <input id="category" name="category" type="text" placeholder="မီးဖိုချောင်၊ အဝတ်အထည်၊ မုန့်">
+            </label>
+            <label>
+              ဝယ်သည့်နေ့
+              <input id="boughtDate" name="boughtDate" type="date">
+            </label>
+            <label>
+              အရေအတွက်
+              <input id="quantity" name="quantity" type="number" min="1" step="1" value="1">
+            </label>
+            <label>
+              ဘောင်ချာနှင့်ချိတ်ရန်
+              <select id="linkedInvoice" name="linkedInvoice">
+                <option value="">ဘောင်ချာ မချိတ်ပါ</option>
+              </select>
+            </label>
+          </div>
+          <div class="photo-field">
+            <label>
+              ပစ္စည်းဓာတ်ပုံ
+              <input class="camera-input" id="photoInput" name="photoInput" type="file" accept="image/*" capture="environment">
+              <span class="camera-button" role="button">ဓာတ်ပုံရိုက်ရန်</span>
+            </label>
+            <div class="photo-preview" id="photoPreview">
+              <span>ဓာတ်ပုံ မရွေးရသေးပါ</span>
+              <button class="ghost-button is-hidden" id="removePhotoButton" type="button">ဓာတ်ပုံဖယ်ရန်</button>
+            </div>
+          </div>
+          <label>
+            မှတ်ချက်
+            <textarea id="note" name="note" rows="3" placeholder="ဆိုင်အမည်၊ အရောင်၊ ဆိုဒ်၊ မှတ်ထားချင်တာ"></textarea>
+          </label>
+
+          <div class="price-preview" aria-live="polite">
+            <span>ရောင်းဈေးအကြံပြု</span>
+            <strong id="suggestedPrice">$0.00</strong>
+          </div>
+
+          <button class="primary-button" type="submit" id="submitButton">ပစ္စည်းသိမ်းရန်</button>
+        </form>
+      </section>
+
+      <section class="list-panel page-section page-search is-hidden" aria-labelledby="list-title">
+        <div class="list-toolbar">
+          <h2 id="list-title">သိမ်းထားသော ပစ္စည်းများ</h2>
+          <div class="toolbar-actions">
+            <input id="searchInput" type="search" placeholder="ပစ္စည်းရှာရန်">
+            <button class="secondary-button" id="exportButton" type="button">CSV ထုတ်ရန်</button>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <strong>ပစ္စည်း မရှိသေးပါ</strong>
+          <span>အပေါ်မှာ ပထမဆုံး အရင်းဈေး ထည့်ပါ။</span>
+        </div>
+
+        <div id="itemList" class="item-list" aria-live="polite"></div>
+      </section>
+
+      <section class="entry-panel page-section page-invoices is-hidden" aria-labelledby="invoice-form-title">
+        <div class="panel-heading">
+          <h2 id="invoice-form-title">ကုန်ပို့သူ ဘောင်ချာများ</h2>
+          <button class="ghost-button" id="clearInvoiceButton" type="button">ရှင်းရန်</button>
+        </div>
+
+        <form id="invoiceForm" autocomplete="off">
+          <div class="form-grid">
+            <label>
+              ကုန်ပို့သူ / ဆိုင်အမည်
+              <input id="invoiceVendor" name="invoiceVendor" type="text" placeholder="ဥပမာ - ကုန်ပို့သူ A" required>
+            </label>
+            <label>
+              ဘောင်ချာနေ့စွဲ
+              <input id="invoiceDate" name="invoiceDate" type="date">
+            </label>
+            <label>
+              ဘောင်ချာဓာတ်ပုံ
+              <input class="camera-input" id="invoicePhotoInput" name="invoicePhotoInput" type="file" accept="image/*" capture="environment" required>
+              <span class="camera-button" role="button">ဘောင်ချာဓာတ်ပုံရိုက်ရန်</span>
+            </label>
+          </div>
+          <div class="photo-preview invoice-preview" id="invoicePhotoPreview">
+            <span>ဘောင်ချာဓာတ်ပုံ မရွေးရသေးပါ</span>
+            <button class="ghost-button is-hidden" id="removeInvoicePhotoButton" type="button">ဓာတ်ပုံဖယ်ရန်</button>
+          </div>
+          <label>
+            ဘောင်ချာမှတ်ချက်
+            <textarea id="invoiceNote" name="invoiceNote" rows="3" placeholder="ဘောင်ချာနံပါတ်၊ စုစုပေါင်းငွေ၊ ဝယ်ထားသောပစ္စည်း"></textarea>
+          </label>
+          <button class="primary-button" type="submit">ဘောင်ချာသိမ်းရန်</button>
+        </form>
+      </section>
+
+      <section class="list-panel page-section page-invoices is-hidden" aria-labelledby="invoice-list-title">
+        <div class="list-toolbar">
+          <h2 id="invoice-list-title">ဘောင်ချာဖိုင်တွဲ</h2>
+          <div class="toolbar-actions">
+            <input id="invoiceSearchInput" type="search" placeholder="ဘောင်ချာရှာရန်">
+          </div>
+        </div>
+
+        <div id="invoiceEmptyState" class="empty-state">
+          <strong>ဘောင်ချာ မရှိသေးပါ</strong>
+          <span>အပေါ်မှာ ဘောင်ချာဓာတ်ပုံ ရိုက်ပြီး သိမ်းပါ။</span>
+        </div>
+
+        <div id="invoiceList" class="invoice-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="itemTemplate">
+      <article class="item-card">
+        <div class="item-main">
+          <img class="item-photo is-hidden" alt="">
+          <div>
+            <h3></h3>
+            <p class="item-meta"></p>
+          </div>
+          <div class="item-price">
+            <span>အရင်း</span>
+            <strong class="buy-price"></strong>
+          </div>
+          <div class="item-price sell">
+            <span>ရောင်း</span>
+            <strong class="sell-price"></strong>
+          </div>
+        </div>
+        <div class="stock-grid" aria-label="Stock summary">
+          <span>စုစုပေါင်း <strong class="total-quantity"></strong></span>
+          <span>ရောင်းပြီး <strong class="sold-quantity"></strong></span>
+          <span>ကျန် <strong class="remaining-quantity"></strong></span>
+        </div>
+        <p class="item-note"></p>
+        <div class="item-actions">
+          <button class="secondary-button sell-button" type="button">ရောင်းရန်</button>
+          <button class="secondary-button edit-button" type="button">ပြင်ရန်</button>
+          <button class="danger-button delete-button" type="button">ဖျက်ရန်</button>
+        </div>
+        <div class="sell-panel is-hidden">
+          <div class="sell-mode">
+            <label>
+              <input class="sell-mode-input" type="radio" name="sellMode" value="add" checked>
+              ရောင်းတာ ထပ်ထည့်ရန်
+            </label>
+            <label>
+              <input class="sell-mode-input" type="radio" name="sellMode" value="set">
+              ရောင်းပြီး စုစုပေါင်း ပြင်ရန်
+            </label>
+          </div>
+          <label>
+            <span class="sell-quantity-label">ယခု ရောင်းသည့် အရေအတွက်</span>
+            <input class="sell-quantity-input" type="number" min="1" step="1" value="1">
+          </label>
+          <div class="sell-panel-actions">
+            <button class="primary-button confirm-sell-button" type="button">သိမ်းရန်</button>
+            <button class="ghost-button cancel-sell-button" type="button">မလုပ်တော့ပါ</button>
+          </div>
+          <p class="sell-status"></p>
+        </div>
+      </article>
+    </template>
+
+    <template id="invoiceTemplate">
+      <article class="invoice-card">
+        <img class="invoice-photo" alt="">
+        <div class="invoice-detail">
+          <h3></h3>
+          <p class="invoice-meta"></p>
+          <p class="invoice-note"></p>
+          <div class="item-actions">
+            <a class="secondary-link view-invoice-link" target="_blank" rel="noopener">ဓာတ်ပုံဖွင့်ရန်</a>
+            <button class="danger-button delete-invoice-button" type="button">ဖျက်ရန်</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      window.AH_YINN_SUPABASE = {
+        enabled: true,
+        url: "https://qrszodbceqteuzwdqpjl.supabase.co",
+        anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc3pvZGJjZXF0ZXV6d2RxcGpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NjIzMjYsImV4cCI6MjA5NzEzODMyNn0.B74gHDbKXtwAixHMtSUQY7lZd1eO2Fr_cLLh9U1799o",
+      };
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
